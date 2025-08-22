@@ -1,57 +1,45 @@
 # Package Tracking Chatbot
 A simple, command line Package Tracking chatbot built in Python. This project demonstrates the core logic and user flow for a package status inquiry system, implemented within a 30 minute time constraint.
 
-## Setup and Installtion
-1. Clone/Download the Script:
-    * Save chatbot.py script to a directory on your computer.
-2. Run the Chatbot
+## Setup and Installation
+1.  Make sure you have Python installed.
+2.  Download `chatbot.py`.
+3.  Run it: `python chatbot.py`
 
-## Approach
-1. Design Choices
-    * Goal: Build a Package Tracking chatbot with a clear and logical user flow
-    * Implementation Choice: Used function in Python instead of classes to prioritize simplicity and development speed for the 30 minute timeframe
-    * Core Functionality: The flow was simplified to its essence:
-    `Greet User -> Inquire about Tracking Number -> Tracking Number Lookup -> Provide Status & Exit`
-    * Simplification: To fit the time constraint, the project uses a mock Python dictionary as a database instead of real APIs calls or a SQL database
+## Original Flowchart
+![Flowchart](ChatBot_FlowChart.jpg)
+## Simplified Flowchart
+![Flowchart](Simplified_ChatBot.jpg)
 
-2. Technical Implementation
-    * Language: Python
-    * Structure: 
-        * `get_package_status(tracking_number)`: A function that looks up a status in the mock database
-        * `start_chat()`: The main function containing the conversation loop and logic flow
-    * Features Implemented:
-        * Greetings and exit messages
-        * Logic to handle the "Yes/No" question for having a tracking number
-        * Validation for tracking numbers (must be 6 digits)
-        * Handling of invalid inputs or unexpected inputs with helpful error messages
+## My Approach
+* **Goal:** Build a Package Tracking chatbot with a clear and logical user flow
+* **Why Python?:** It's what I know best
+* **Why functions:** I used simple functions instead of classes to save time
+* **Fake Data:** I used a Python dictionary instead of real database or API to keep it simple.
 
-3. Challenges Faced
-    * Time Constraint (30 minutes): The largest challenge was simplifying my project. The full intended flowchart (which consists of escalation and email updates) had to be simplified to a minimum viable product (MVP)
-    * Balancing Simplicity vs. Completeness: Deciding which features were essential for a better user experience and which could be dropped
-    * Skipped Features: Order/email validation, SMS/email update opt-in, and live agent escalation were all need to be cut off for simplicity and time constraint
-    * Edge Cases: Handling unexpected user input (like "maybe") and invalid tracking numbers were handled with default/fallback message 
-        ```
-        Package Bot: Sorry I wasn't able to understand.
-        Package Bot: Do you have your tracking number?
-        Package Bot: Please enter 'yes' or 'no', or enter a 6 digit tracking number (or type 'quit' to exit).
-        ```
-    * Readability under Pressure: Writing clear, commented code that could be easily understood under time constraint
+## What's inside the Code
+* `get_package_status(number)`: Looks up the number in my fake "database".
+* `start_chat()`: The main function that runs the conversation loop.
 
-4. Future Improvements
-This project is a MVP, minimum viable product, hence here are the planned next steps to make it better:
-    * Original Flowchart Coverage:
-        * Implement the "No Tracking Number" path to accept an order number and email for lookup.
-        * Add the logic to escalate to a live agent if the package cannot be found
-        * Implement the feature to offer SMS/email updates upon a succesful lookup
-    * Better UI/UX design:
-        * Better input handling (i.e. catching typos like "Yes", accepting partial info, etc.)
-        * Allow for multiple attempts to enter a tracking number
-    * Backend Integration: 
-        * Replace mock dictionary with REAL APIs such as FedEx, UPS, USPS
-        * Connect to real SQL database to store and retrieve package data
-    * Deployment:
-        * Package the chatbot logic into a web API using a framework like Flask or Django
-        * Build a modern frontend client using React
+## What I got Working
+*   The bot asks if you have a tracking number.
+*   It checks if the number is 6 digits.
+*   It gives a status for valid numbers or an error for invalid ones.
+*   It can handle simple "yes/no" answers and let you quit.
+
+
+## Challenges I Ran Into
+
+*   **Time:** 30 minutes goes by fast! I had to skip cool features like email lookup or live agent transfer.
+*   **Weird Inputs:** People don't always type "yes" or "no". I had to add a loop to ask the question again if the input was gibberish.
+*   **Focus:** I had to keep reminding myself to build the simplest thing that works first.
+
+## What I'd Add with More Time
+
+1.  **The Real Stuff:** Connect to real APIs like USPS or UPS for actual tracking.
+2.  **More Ways to Find a Package:** Let users look up packages with their order number and email.
+3.  **Smarter Conversation:** Handle typos (like "yess") and more complex questions.
+4.  **Make it a Web App:** Put a nice interface on it with Flask and React.
 
 ## Chatbot in Action
 
